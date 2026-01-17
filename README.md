@@ -1,6 +1,6 @@
-# Policy Extraction
+# Offline RL Best-of-N
 
-This repository contains code for offline RL best-of-n training distillation, including implementations of Flow Q-Learning (FQL), Behavior Cloning (BC), and related scripts for training and visualization.
+This repository contains code for offline RL best-of-n training distillation, including implementations of Flow Q-Learning (FQL), Flow-matching and Gaussian versions of Behavior Cloning (BC), and related scripts for training and visualization.
 
 ## Installation
 
@@ -44,7 +44,8 @@ python eval_bc_bfn.py --env_name=scene-play-singletask-v0 --bc_path=path_to_bc_a
 
 ### Distilling BFN into fresh BC policy
 ```bash
-python train_bc.py --env_name=scene-play-singletask-v0 --bc_steps=1000000 --teacher_path=path_to_teacher_bc --teacher_epoch=500000 --pretrained_critic_path=path_to_fql_checkpoint --pretrained_critic_epoch=2000000 --pretrained_critic_config=agents/fql.py --teacher_rollout_load_path=path_to_online_teacher_transitions --teacher_rollout_transitions=10000
+# note for best performance on some harder envs like cube-double, will need online rollout data. See --teacher_rollout_transitions flag. We find 20K works for cube-double.
+python train_bc.py --env_name=scene-play-singletask-v0 --bc_steps=1000000 --teacher_path=path_to_teacher_bc --teacher_epoch=500000 --pretrained_critic_path=path_to_fql_checkpoint --pretrained_critic_epoch=2000000 --pretrained_critic_config=agents/fql.py --teacher_rollout_load_path=path_to_online_teacher_transitions
 ```
 
 ### Visualizing Q-values for Actions
